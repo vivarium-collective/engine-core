@@ -3,8 +3,11 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "engine-core"
-version = "0.1.0"
+# Distribution name is viva-engine-core because the bare `engine-core` name on
+# PyPI is taken by an unrelated project. The import package stays `engine_core`,
+# so `from engine_core import ...` is unchanged for every consumer.
+name = "viva-engine-core"
+version = "0.2.0"
 description = "Framework-general base for config-driven simulator wrappers (EngineProcess) + an opt-in run-environment capture helper, for the process-bigraph ecosystem."
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
@@ -15,6 +18,10 @@ dependencies = [
     "bigraph-schema>=1.8.1",
     "process-bigraph>=0.0.66",
 ]
+
+[project.urls]
+Homepage = "https://github.com/vivarium-collective/engine-core"
+Repository = "https://github.com/vivarium-collective/engine-core"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
